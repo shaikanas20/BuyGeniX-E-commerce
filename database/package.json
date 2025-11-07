@@ -1,0 +1,16 @@
+{
+  "name": "buygenix-database",
+  "version": "1.0.0",
+  "description": "Database setup and seeding for BuyGeniX",
+  "main": "seed.js",
+  "scripts": {
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "mongoose": "^7.5.0",
+    "dotenv": "^16.3.1"
+  },
+  "keywords": ["database", "mongodb", "seed"],
+  "author": "BuyGeniX Team",
+  "license": "MIT"
+}
