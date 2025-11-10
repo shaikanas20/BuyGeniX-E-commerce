@@ -117,7 +117,7 @@ const ProductDetail = () => {
             </div>
 
             <div className="product-price">
-              <span className="price">${product.price.toFixed(2)}</span>
+              <span className="price">₹{product.price.toFixed(2)}</span>
               {product.stock > 0 ? (
                 <span className="stock in-stock">In Stock ({product.stock} available)</span>
               ) : (

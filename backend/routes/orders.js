@@ -108,6 +108,34 @@ router.put('/:id/status', adminAuth, async (req, res) => {
   }
 });
 
+// Cancel order (User can cancel their own orders)
+router.put('/:id/cancel', auth, async (req, res) => {
+  try {
+    const order = await Order.findById(req.params.id);
+    
+    if (!order) {
+      return res.status(404).json({ message: 'Order not found' });
+    }
+
+    // Check if user owns the order
+    if (order.user.toString() !== req.user._id.toString()) {
+      return res.status(403).json({ message: 'Access denied' });
+    }
+
+    // Only allow cancellation if order is pending or processing
+    if (!['pending', 'processing'].includes(order.status)) {
+      return res.status(400).json({ message: 'Order cannot be cancelled' });
+    }
+
+    order.status = 'cancelled';
+    await order.save();
+
+    res.json({ message: 'Order cancelled successfully', order });
+  } catch (error) {
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+});
+
 // Get all orders (Admin only)
 router.get('/', adminAuth, async (req, res) => {
   try {

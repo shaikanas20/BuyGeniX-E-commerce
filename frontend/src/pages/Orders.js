@@ -25,6 +25,18 @@ const Orders = () => {
     }
   };
 
+  const handleCancelOrder = async (orderId) => {
+    if (window.confirm('Are you sure you want to cancel this order?')) {
+      try {
+        await ordersAPI.cancelOrder(orderId);
+        fetchOrders(); // Refresh orders list
+        alert('Order cancelled successfully');
+      } catch (error) {
+        alert(error.response?.data?.message || 'Failed to cancel order');
+      }
+    }
+  };
+
   const getStatusColor = (status) => {
     const colors = {
       pending: '#ffc107',
@@ -106,10 +118,10 @@ const Orders = () => {
                       <div className="item-details">
                         <h4>{item.product.name}</h4>
                         <p>Quantity: {item.quantity}</p>
-                        <p className="item-price">${item.price.toFixed(2)} each</p>
+                        <p className="item-price">₹{item.price.toFixed(2)} each</p>
                       </div>
                       <div className="item-total">
-                        ${(item.price * item.quantity).toFixed(2)}
+                        ₹{(item.price * item.quantity).toFixed(2)}
                       </div>
                     </div>
                   ))}
@@ -128,7 +140,7 @@ const Orders = () => {
                   
                   <div className="order-total">
                     <h4>Order Total</h4>
-                    <p className="total-amount">${order.totalAmount.toFixed(2)}</p>
+                    <p className="total-amount">₹{order.totalAmount.toFixed(2)}</p>
                     <p className="payment-method">
                       Payment: {order.paymentMethod.replace('_', ' ').toUpperCase()}
                     </p>
@@ -136,8 +148,11 @@ const Orders = () => {
                 </div>
 
                 <div className="order-actions">
-                  {order.status === 'pending' && (
-                    <button className="btn btn-secondary">
+                  {['pending', 'processing'].includes(order.status) && (
+                    <button 
+                      className="btn btn-secondary"
+                      onClick={() => handleCancelOrder(order._id)}
+                    >
                       Cancel Order
                     </button>
                   )}

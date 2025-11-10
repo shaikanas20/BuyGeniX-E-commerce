@@ -19,7 +19,7 @@ const Checkout = () => {
     city: user?.address?.city || '',
     state: user?.address?.state || '',
     zipCode: user?.address?.zipCode || '',
-    country: user?.address?.country || 'United States',
+    country: user?.address?.country || 'India',
     phone: user?.phone || ''
   });
   
@@ -177,6 +177,8 @@ const Checkout = () => {
                     className="form-input"
                     required
                   >
+                    <option value="India">India</option>
+                    <option value="UAE">UAE</option>
                     <option value="United States">United States</option>
                     <option value="Canada">Canada</option>
                     <option value="United Kingdom">United Kingdom</option>
@@ -264,7 +266,7 @@ const Checkout = () => {
                       <p>Qty: {item.quantity}</p>
                     </div>
                     <div className="item-price">
-                      ${(item.product.price * item.quantity).toFixed(2)}
+                      ₹{(item.product.price * item.quantity).toFixed(2)}
                     </div>
                   </div>
                 ))}
@@ -273,7 +275,7 @@ const Checkout = () => {
               <div className="summary-totals">
                 <div className="summary-row">
                   <span>Subtotal</span>
-                  <span>${getCartTotal().toFixed(2)}</span>
+                  <span>₹{getCartTotal().toFixed(2)}</span>
                 </div>
                 
                 <div className="summary-row">
@@ -283,12 +285,12 @@ const Checkout = () => {
                 
                 <div className="summary-row">
                   <span>Tax</span>
-                  <span>${(getCartTotal() * 0.08).toFixed(2)}</span>
+                  <span>₹{(getCartTotal() * 0.08).toFixed(2)}</span>
                 </div>
                 
                 <div className="summary-row total">
                   <span>Total</span>
-                  <span>${(getCartTotal() * 1.08).toFixed(2)}</span>
+                  <span>₹{(getCartTotal() * 1.08).toFixed(2)}</span>
                 </div>
               </div>
             </div>

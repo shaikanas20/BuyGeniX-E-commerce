@@ -45,7 +45,7 @@ const Cart = () => {
                 <div className="item-details">
                   <h3>{item.product.name}</h3>
                   <p className="item-brand">{item.product.brand}</p>
-                  <p className="item-price">${item.product.price.toFixed(2)}</p>
+                  <p className="item-price">₹{item.product.price.toFixed(2)}</p>
                 </div>
                 
                 <div className="item-quantity">
@@ -65,7 +65,7 @@ const Cart = () => {
                 </div>
                 
                 <div className="item-total">
-                  ${(item.product.price * item.quantity).toFixed(2)}
+                  ₹{(item.product.price * item.quantity).toFixed(2)}
                 </div>
                 
                 <button 
@@ -84,7 +84,7 @@ const Cart = () => {
               
               <div className="summary-row">
                 <span>Subtotal ({cartItems.length} items)</span>
-                <span>${getCartTotal().toFixed(2)}</span>
+                <span>₹{getCartTotal().toFixed(2)}</span>
               </div>
               
               <div className="summary-row">
@@ -94,7 +94,7 @@ const Cart = () => {
               
               <div className="summary-row total">
                 <span>Total</span>
-                <span>${getCartTotal().toFixed(2)}</span>
+                <span>₹{getCartTotal().toFixed(2)}</span>
               </div>
               
               <Link to="/checkout" className="btn btn-primary checkout-btn">
