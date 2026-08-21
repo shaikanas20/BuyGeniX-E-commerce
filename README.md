@@ -5,6 +5,7 @@ A modern, full-stack e-commerce platform built with React, Node.js, and MongoDB.
 ## Features
 
 - **Product Management**: Browse products with categories, search, and filtering
+- **AI Recommendations**: Personalized product suggestions based on user behavior
 - **Shopping Cart**: Add/remove items, quantity management
 - **User Authentication**: Registration, login, profile management
 - **Order Processing**: Secure checkout and order tracking
@@ -55,7 +56,11 @@ BuyGeniX/
 - `POST /api/auth/register` - User registration
 - `POST /api/orders` - Create new order
 - `GET /api/orders/:userId` - Get user orders
+- `GET /api/recommendations/personalized` - Get AI-powered personalized recommendations
+- `GET /api/recommendations/similar/:productId` - Get similar products
+- `POST /api/recommendations/track` - Track user interactions for AI learning
 
 ## License
 
 MIT License"# BuyGeniX" 
+# BuyGeniX-E-commerce
